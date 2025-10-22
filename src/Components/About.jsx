@@ -1,4 +1,5 @@
 import React from "react";
+import { motion } from "framer-motion";
 import first from "../assets/first.png";
 import second from "../assets/second.png";
 import third from "../assets/third.png";
@@ -6,29 +7,179 @@ import aboutImg from "../assets/about-img.png";
 import aboutImg1 from "../assets/about-img1.jpg";
 
 export default function About() {
+  // Animation variants
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.2,
+      },
+    },
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: 30 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: {
+        duration: 0.6,
+        ease: "easeOut",
+      },
+    },
+  };
+
+  const cardVariants = {
+    hidden: { opacity: 0, y: 40, scale: 0.9 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      scale: 1,
+      transition: {
+        duration: 0.7,
+        ease: "easeOut",
+      },
+    },
+  };
+
+  const imageVariants = {
+    hidden: { opacity: 0, x: -50 },
+    visible: {
+      opacity: 1,
+      x: 0,
+      transition: {
+        duration: 0.8,
+        ease: "easeOut",
+      },
+    },
+  };
+
+  const textVariants = {
+    hidden: { opacity: 0, x: 50 },
+    visible: {
+      opacity: 1,
+      x: 0,
+      transition: {
+        duration: 0.8,
+        ease: "easeOut",
+      },
+    },
+  };
+
+  const circleVariants = {
+    hidden: { scale: 0, opacity: 0 },
+    visible: {
+      scale: 1,
+      opacity: 1,
+      transition: {
+        duration: 1,
+        ease: "easeOut",
+      },
+    },
+  };
+
+  const hoverCardVariants = {
+    initial: { y: 0 },
+    hover: {
+      y: -10,
+      transition: {
+        type: "spring",
+        stiffness: 400,
+        damping: 25,
+      },
+    },
+  };
+
+  const buttonVariants = {
+    initial: { scale: 1 },
+    hover: {
+      scale: 1.05,
+      transition: {
+        duration: 0.2,
+        ease: "easeOut",
+      },
+    },
+    tap: {
+      scale: 0.95,
+    },
+  };
+
+  const linkVariants = {
+    hover: {
+      x: 5,
+      transition: {
+        duration: 0.2,
+        ease: "easeOut",
+      },
+    },
+  };
+
   return (
     <>
       <section id="about" className="relative bg-white ">
         {/* Left Side Half Circle - Raised up */}
-        <div className="absolute left-0 top-[10%] w-40 h-80 bg-[#007DFC]/10 rounded-r-full"></div>
+        <motion.div
+          className="absolute left-0 top-[10%] w-40 h-80 bg-[#007DFC]/10 rounded-r-full"
+          variants={circleVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+        ></motion.div>
 
         {/* Right Side Half Circle - Brought down */}
-        <div className="absolute right-0 top-[100%] bottom-[0%] w-40 h-80 bg-[#007DFC]/10 rounded-l-full"></div>
+        <motion.div
+          className="absolute right-0 top-[100%] bottom-[0%] w-40 h-80 bg-[#007DFC]/10 rounded-l-full"
+          variants={circleVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+        ></motion.div>
+
         {/* Content */}
-        <div className="relative max-w-6xl mx-auto px-6 py-20 text-center">
+        <motion.div
+          className="relative max-w-6xl mx-auto px-6 py-15 text-center"
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-50px" }}
+        >
           {/* Heading */}
-          <h1 className="text-3xl md:text-4xl font-bold text-[#001A49] mb-4">
-            This Is <span className="text-[#007DFC]">What</span> We Are About
-          </h1>
-          <p className="text-gray-700 max-w-2xl mx-auto mb-12">
+          <motion.h1
+            className="text-3xl md:text-4xl font-bold text-[#001A49] mb-4"
+            variants={itemVariants}
+          >
+            This Is{" "}
+            <motion.span
+              className="text-[#007DFC]"
+              whileHover={{ scale: 1.1 }}
+              transition={{ type: "spring", stiffness: 400 }}
+            >
+              What
+            </motion.span>{" "}
+            We Are About
+          </motion.h1>
+          <motion.p
+            className="text-gray-700 max-w-2xl mx-auto mb-12"
+            variants={itemVariants}
+          >
             We are passionate about crafting modern digital experiences that
             help brands grow and connect with their audience.
-          </p>
+          </motion.p>
 
           {/* Feature Boxes */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-10">
+          <motion.div
+            className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-10"
+            variants={containerVariants}
+          >
             {/* Mission */}
-            <div className="relative bg-white border border-gray-300 rounded-lg shadow-md p-6 pt-12 text-center">
+            <motion.div
+              className="relative bg-white border border-gray-300 rounded-lg shadow-md p-6 pt-12 text-center"
+              variants={cardVariants}
+              whileHover="hover"
+              initial="initial"
+              variants={hoverCardVariants}
+            >
               <div className="absolute -top-8 left-1/2 transform -translate-x-1/2 bg-white p-2 rounded-lg shadow-md">
                 <img
                   src={first}
@@ -43,16 +194,24 @@ export default function About() {
                 To empower businesses with innovative and reliable digital
                 solutions.
               </p>
-              <a
+              <motion.a
                 href="#"
                 className="text-[#007DFC] font-medium hover:underline text-sm"
+                variants={linkVariants}
+                whileHover="hover"
               >
                 Learn More →
-              </a>
-            </div>
+              </motion.a>
+            </motion.div>
 
             {/* Vision */}
-            <div className="relative bg-white border border-gray-300 rounded-lg shadow-md p-6 pt-12 text-center">
+            <motion.div
+              className="relative bg-white border border-gray-300 rounded-lg shadow-md p-6 pt-12 text-center"
+              variants={cardVariants}
+              whileHover="hover"
+              initial="initial"
+              variants={hoverCardVariants}
+            >
               <div className="absolute -top-8 left-1/2 transform -translate-x-1/2 bg-white p-2 rounded-lg shadow-md">
                 <img
                   src={second}
@@ -67,16 +226,24 @@ export default function About() {
                 We envision a world where technology simplifies everyday work
                 and fuels creativity.
               </p>
-              <a
+              <motion.a
                 href="#"
                 className="text-[#007DFC] font-medium hover:underline text-sm"
+                variants={linkVariants}
+                whileHover="hover"
               >
                 Learn More →
-              </a>
-            </div>
+              </motion.a>
+            </motion.div>
 
             {/* Values */}
-            <div className="relative bg-white border border-gray-300 rounded-lg shadow-md p-6 pt-12 text-center">
+            <motion.div
+              className="relative bg-white border border-gray-300 rounded-lg shadow-md p-6 pt-12 text-center"
+              variants={cardVariants}
+              whileHover="hover"
+              initial="initial"
+              variants={hoverCardVariants}
+            >
               <div className="absolute -top-8 left-1/2 transform -translate-x-1/2 bg-white p-2 rounded-lg shadow-md">
                 <img
                   src={third}
@@ -91,98 +258,167 @@ export default function About() {
                 We believe in innovation, integrity, and excellence in every
                 project we take on.
               </p>
-              <a
+              <motion.a
                 href="#"
                 className="text-[#007DFC] font-medium hover:underline text-sm"
+                variants={linkVariants}
+                whileHover="hover"
               >
                 Learn More →
-              </a>
-            </div>
-          </div>
-        </div>
+              </motion.a>
+            </motion.div>
+          </motion.div>
+        </motion.div>
       </section>
 
       {/* Second Section (Image Right) */}
       <section className="bg-[#ffffff] py-8">
-        <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center gap-12 px-6">
+        <motion.div
+          className="max-w-6xl mx-auto flex flex-col md:flex-row items-center gap-12 px-6"
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-50px" }}
+          variants={containerVariants}
+        >
           {/* Left Text */}
-          <div className="md:w-1/2 space-y-5">
-            <h1 className="text-3xl md:text-4xl font-bold text-[#001A49]">
-              Building <span className="text-[#007DFC]">Solutions</span> That
-              Inspire Growth
-            </h1>
-            <p className="text-gray-700">
+          <motion.div className="md:w-1/2 space-y-5" variants={textVariants}>
+            <motion.h1
+              className="text-3xl md:text-4xl font-bold text-[#001A49]"
+              whileInView={{ opacity: 1, x: 0 }}
+              initial={{ opacity: 0, x: -30 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+            >
+              Building{" "}
+              <motion.span
+                className="text-[#007DFC]"
+                whileHover={{ scale: 1.1 }}
+                transition={{ type: "spring", stiffness: 400 }}
+              >
+                Solutions
+              </motion.span>{" "}
+              That Inspire Growth
+            </motion.h1>
+            <motion.p className="text-gray-700" variants={itemVariants}>
               Our team is dedicated to delivering scalable and creative
               solutions that transform your vision into reality. We blend design
               thinking with cutting-edge technologies to create products people
               love.
-            </p>
-            <div className="flex gap-4">
-              <a
+            </motion.p>
+            <motion.div className="flex gap-4" variants={containerVariants}>
+              <motion.a
                 href="#"
                 className="bg-[#007DFC] text-white px-5 py-2 rounded-lg font-medium hover:bg-[#005FCC] transition"
+                variants={buttonVariants}
+                whileHover="hover"
+                whileTap="tap"
               >
                 Get Started
-              </a>
-              <a
+              </motion.a>
+              <motion.a
                 href="#"
                 className="border border-[#007DFC] text-[#007DFC] px-5 py-2 rounded-lg font-medium hover:bg-[#007DFC] hover:text-white transition"
+                variants={buttonVariants}
+                whileHover="hover"
+                whileTap="tap"
               >
                 Learn More
-              </a>
-            </div>
-          </div>
+              </motion.a>
+            </motion.div>
+          </motion.div>
 
           {/* Right Image with Curved Border */}
-          <div className="md:w-1/2 relative">
+          <motion.div className="md:w-1/2 relative" variants={imageVariants}>
             <img
               src={aboutImg}
               alt="About"
               className="rounded-lg shadow-md object-cover w-full h-auto"
             />
-            <div className="absolute left-0 top-0 bottom-0 w-2 bg-[#007DFC] rounded-tl-full rounded-bl-full"></div>
-          </div>
-        </div>
+            <motion.div
+              className="absolute left-0 top-0 bottom-0 w-2 bg-[#007DFC] rounded-tl-full rounded-bl-full"
+              initial={{ scaleY: 0 }}
+              whileInView={{ scaleY: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8, delay: 0.5 }}
+            ></motion.div>
+          </motion.div>
+        </motion.div>
       </section>
 
       {/* Third Section (Image Left, Text Right) */}
       <section className="bg-white py-10">
-        <div className="max-w-6xl mx-auto flex flex-col md:flex-row-reverse md:flex-row items-center gap-12 px-6 mb-15">
+        <motion.div
+          className="max-w-6xl mx-auto flex flex-col md:flex-row-reverse md:flex-row items-center gap-12 px-6 mb-15"
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-50px" }}
+          variants={containerVariants}
+        >
           {/* Right Text */}
-          <div className="md:w-1/2 space-y-5">
-            <h1 className="text-3xl md:text-4xl font-bold text-[#001A49]">
-              Together We <span className="text-[#007DFC]">Create</span> Impact
-            </h1>
-            <p className="text-gray-700">
+          <motion.div className="md:w-1/2 space-y-5" variants={textVariants}>
+            <motion.h1
+              className="text-3xl md:text-4xl font-bold text-[#001A49]"
+              whileInView={{ opacity: 1, x: 0 }}
+              initial={{ opacity: 0, x: 30 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+            >
+              Together We{" "}
+              <motion.span
+                className="text-[#007DFC]"
+                whileHover={{ scale: 1.1 }}
+                transition={{ type: "spring", stiffness: 400 }}
+              >
+                Create
+              </motion.span>{" "}
+              Impact
+            </motion.h1>
+            <motion.p className="text-gray-700" variants={itemVariants}>
               Collaboration is at the heart of everything we do. We work closely
               with our partners and clients to design and build solutions that
               make a lasting difference in their industries.
-            </p>
-            <div className="flex gap-4">
-              <a
+            </motion.p>
+            <motion.div className="flex gap-4" variants={containerVariants}>
+              <motion.a
                 href="#"
                 className="bg-[#007DFC] text-white px-5 py-2 rounded-lg font-medium hover:bg-[#005FCC] transition"
+                variants={buttonVariants}
+                whileHover="hover"
+                whileTap="tap"
               >
                 Get Started
-              </a>
-              <a
+              </motion.a>
+              <motion.a
                 href="#"
                 className="border border-[#007DFC] text-[#007DFC] px-5 py-2 rounded-lg font-medium hover:bg-[#007DFC] hover:text-white transition"
+                variants={buttonVariants}
+                whileHover="hover"
+                whileTap="tap"
               >
                 Learn More
-              </a>
-            </div>
-          </div>
+              </motion.a>
+            </motion.div>
+          </motion.div>
+
           {/* Left Image */}
-          <div className="md:w-1/2 relative order-1 md:order-none">
+          <motion.div
+            className="md:w-1/2 relative order-1 md:order-none"
+            variants={imageVariants}
+          >
             <img
               src={aboutImg1}
               alt="Teamwork"
               className="rounded-lg shadow-md object-cover w-full h-auto"
             />
-            <div className="absolute right-0 top-0 bottom-0 w-2 bg-[#007DFC] rounded-tr-full rounded-br-full"></div>
-          </div>
-        </div>
+            <motion.div
+              className="absolute right-0 top-0 bottom-0 w-2 bg-[#007DFC] rounded-tr-full rounded-br-full"
+              initial={{ scaleY: 0 }}
+              whileInView={{ scaleY: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8, delay: 0.5 }}
+            ></motion.div>
+          </motion.div>
+        </motion.div>
       </section>
     </>
   );
