@@ -1,0 +1,13 @@
+@import "tailwindcss";
+.clip-triangle {
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+.clip-left-curve {
+  clip-path: polygon(
+    20% 0%,
+    /* top-left curve start */ 100% 0%,
+    /* top-right */ 100% 100%,
+    /* bottom-right */ 20% 100%,
+    /* bottom-left curve start */ 0% 50% /* deep curve to middle left */
+  );
+}
